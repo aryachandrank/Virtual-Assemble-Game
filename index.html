@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Virtual Assembly Simulator 3D</title>
+<style>
+:root{--bg:#071525;--panel:#10243a;--panel2:#142d47;--line:#28445f;--cyan:#25c5e8;--text:#eaf4ff;--muted:#9bb1c8;--green:#48d597;--red:#ff6c78}*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#061321,#0b2036);color:var(--text);font:15px/1.45 Arial,sans-serif}button,input{font:inherit}button{cursor:pointer;border:1px solid #31516e;background:#183753;color:var(--text);border-radius:9px;padding:10px 13px}button:hover{border-color:var(--cyan);background:#1b4666}.primary{background:#087fa7;border-color:#24bde2;font-weight:700}.hidden{display:none!important}.wrap{max-width:1440px;margin:auto;padding:22px}.brand{text-align:center;margin:22px auto 28px}.brand h1{letter-spacing:2px;margin:0;font-size:clamp(25px,4vw,40px)}.brand p{color:var(--muted);margin:7px}.entry{max-width:540px;margin:7vh auto;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 20px 60px #0007}.entry label{display:block;color:var(--muted);margin:20px 0 7px}.entry input{width:100%;padding:14px;border-radius:9px;border:1px solid var(--line);background:#071827;color:white}.entry button{width:100%;margin-top:18px;padding:14px}.hint{font-size:12px;color:var(--muted)}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}header strong{font-size:19px;letter-spacing:1px}.tag{color:var(--cyan);font-size:12px}.dashboard{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:15px 0}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px}.stat small{display:block;color:var(--muted)}.stat b{font-size:21px}.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}.level{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px}.level h3{margin:0 0 8px}.level.locked{opacity:.55}.spec{font-size:12px;color:#b7c9da;margin:8px 0}.report-table{width:100%;border-collapse:collapse;font-size:13px}.report-table th,.report-table td{padding:10px;border-bottom:1px solid var(--line);text-align:left}.report-wrap{overflow:auto}.report-table tbody tr:first-child{background:#173d50}.report-table th{color:#8edcf0;white-space:nowrap}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.level p{color:var(--muted);min-height:42px}.command-card{display:flex;align-items:center;gap:14px;margin:14px 0 0;padding:14px 18px;border:1px solid #1b9fc4;border-radius:12px;background:linear-gradient(100deg,#103b56,#0d2940)}.command-card .command-label{font-size:11px;letter-spacing:1.4px;color:#6edcf4;font-weight:700}.command-card strong{font-size:clamp(18px,2.4vw,25px);color:#fff}.command-card .command-note{margin-left:auto;color:#a9c4d8;font-size:12px;text-align:right}.workspace{display:grid;grid-template-columns:250px minmax(300px,1fr) 260px;gap:14px;margin-top:15px}.panel h3{margin:0 0 12px}.parts{display:grid;gap:8px}.part{width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center}.part.done{border-color:var(--green);color:var(--green)}.part:disabled{opacity:.55;cursor:not-allowed}.part{justify-content:flex-start;gap:10px;min-height:70px}.part-meta{display:flex;flex-direction:column;gap:2px}.part-meta small{color:var(--muted);font-size:11px}.thumb{width:48px;height:42px;flex:none;border:1px solid #35536d;border-radius:8px;background:linear-gradient(145deg,#1c3b56,#0a1b2c);display:grid;place-items:center}.thumb svg{width:38px;height:34px}.part.selected{border-color:var(--cyan);background:#123d58}.part-status{margin-left:auto;color:var(--muted);font-size:11px}.selected-card{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--cyan);border-radius:10px;background:#0c2b42;margin:8px 0 14px}.selected-card .thumb{width:64px;height:58px}.selected-card strong{display:block}.selected-card small{color:var(--muted)}.viewport{padding:0;overflow:hidden;min-height:510px;position:relative;background:radial-gradient(ellipse at center,#1b3953,#09192a 72%)}#scene{height:510px;width:100%;display:block}.viewlabel{position:absolute;top:12px;left:14px;background:#071827cc;padding:8px 11px;border-radius:8px;font-size:12px;color:#c7d8e8}.controls{position:absolute;bottom:12px;left:12px;display:flex;gap:7px}.step{padding:10px;border:1px solid var(--line);border-radius:9px;margin:8px 0;color:var(--muted)}.step.active{border-color:var(--cyan);color:white;background:#12334b}.step.done{border-color:#277d60;color:var(--green)}.progress{height:8px;background:#203a52;border-radius:8px;overflow:hidden;margin:8px 0 15px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#13a6d2,#4de0b0);width:0%}.message{min-height:24px;color:var(--muted);font-size:13px;margin-top:12px}.message.error{color:var(--red)}.level .tag{font-weight:700}.step{font-size:13px}.message.ok{color:var(--green)}.bottom{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.results{margin-top:20px}.resultrow{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0}.footer{color:var(--muted);text-align:center;font-size:12px;margin:22px}
+.assessment-modal{position:fixed;inset:0;z-index:1000;background:#020914dd;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}.assessment-card{width:min(720px,100%);max-height:92vh;overflow:auto;background:var(--panel);border:1px solid var(--cyan);border-radius:16px;padding:24px;box-shadow:0 20px 70px #000b}.assessment-card h2{margin-top:0}.assessment-card .question{padding:13px 0;border-bottom:1px solid var(--line)}.assessment-card .question label{display:block;margin-bottom:8px;color:var(--text)}.assessment-card select,.assessment-card textarea{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:#071827;color:white}.assessment-card input[type=range]{width:100%;accent-color:var(--cyan)}.assessment-card .scale{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}.assessment-card .toolbar{justify-content:flex-end}.assessment-error{color:var(--red);min-height:20px;font-size:13px}@media(max-width:950px){.workspace{grid-template-columns:1fr}.viewport{order:-1}.dashboard{grid-template-columns:repeat(2,1fr)}}
+</style></head><body><main class="wrap">
+<section id="entry" class="entry"><div class="brand"><div class="tag">MECHANICAL ENGINEERING • COGNITIVE PERFORMANCE</div><h1>⚙ VIRTUAL ASSEMBLY</h1><p>Interactive 3D Mechanical Component Simulator</p></div><h2>Operator Details</h2><p class="hint">Enter your Operator ID or Participant Name to begin. Your individual performance report is private to your entry. Shared rankings are visible to all participants.</p><label for="operator">Operator ID / Participant Name</label><input id="operator" placeholder="e.g. ARYA-01 or Arya Chandran" maxlength="60" autocomplete="name"><label for="age">Age (10–80 years)</label><input id="age" type="number" min="10" max="80" step="1" placeholder="Enter age" required><button class="primary" id="enterBtn">START GAME →</button><p class="hint">Use the component buttons to add parts one by one. Rotate the 3D model by dragging; zoom with the mouse wheel.</p></section>
+<section id="menu" class="hidden"><header><strong>⚙ VIRTUAL ASSEMBLY SIMULATOR</strong><span>Operator: <b id="opName"></b></span><button id="changeOp">Change operator</button></header><div class="brand"><h1>SELECT ASSEMBLY LEVEL</h1><p>Complete each assembly in the correct order.</p></div><div class="toolbar"><button id="showLeaderboard" class="primary">🏆 Leaderboard</button></div><section id="leaderboard" class="panel hidden" style="margin-top:18px"><h2>🏆 Virtual Assembly Leaderboard</h2><p class="hint">Rankings use each participant's best score per completed level. Tie-breakers: average accuracy, then age, then total completion time.</p><div class="report-wrap" id="leaderboardContent"></div><div class="toolbar"><button id="refreshLeaderboard">Refresh leaderboard</button><button id="hideLeaderboard">Close leaderboard</button></div></section><div id="levels" class="levels"></div><div class="footer">3D interactive training prototype • Individual reports are downloadable by the participant; central records are stored in Google Sheets</div></section>
+<section id="game" class="hidden"><header><strong>⚙ VIRTUAL ASSEMBLY</strong><span>Operator: <b id="gameOp"></b> • <span id="levelTitle"></span></span><button id="readInstructions">Read instructions</button><button id="back">← Levels</button></header><section id="instructionPanel" class="panel hidden" style="margin-top:12px"><h3>Level instructions</h3><p id="instructionText" class="spec"></p><button id="closeInstructions">Close instructions</button></section><div class="dashboard"><div class="stat"><small>TIME</small><b id="time">00:00</b></div><div class="stat"><small>PROGRESS</small><b id="progressText">0%</b></div><div class="stat"><small>ERRORS</small><b id="errors">0</b></div><div class="stat"><small>SCORE</small><b id="score">100</b></div></div><div class="progress"><span id="bar"></span></div><div class="command-card"><div><div class="command-label">CURRENT ASSEMBLY COMMAND</div><strong id="commandText">Select the first required component</strong></div><div class="command-note" id="commandNote">Find the named part in the shuffled inventory</div></div>
+<div class="workspace"><aside class="panel"><h3>Component Inventory</h3><div class="hint">Components are shuffled. Select the correct part for the current assembly step.</div><div class="parts" id="parts"></div><div id="feedback" class="message">Start by selecting the highlighted component.</div></aside><div class="panel viewport"><div class="viewlabel" id="viewLabel">3D ASSEMBLY VIEW • Drag to rotate • Scroll to zoom</div><canvas id="scene"></canvas><div class="controls"><button id="rotateReset">Reset view</button><button id="zoomIn">＋</button><button id="zoomOut">－</button></div></div><aside class="panel"><h3>Selected Component</h3><div id="selectedPreview" class="hint">Choose any component to preview its 3D part and name.</div><h3>Assembly Progress</h3><div id="sequence"></div><div class="hint">Fixed mounting stand remains in place. Each correct part is added to the existing assembly.</div><div class="bottom"><button id="reset">Reset level</button></div></aside></div><div class="bottom"><button id="finish" class="primary" disabled>Complete level</button><button id="next" class="hidden">Next level →</button></div></section>
+<section id="results" class="panel results hidden"><h2>Level completed!</h2><div id="resultDetails"></div><p id="sheetSyncStatus" class="hint" aria-live="polite">Your completed report will be sent to the central Google Sheet.</p><div class="bottom"><button id="resultMenu" class="primary">Back to levels</button><button id="downloadMyReport">Download my report</button><button id="replayLevel">Replay this level</button><button id="resultNext" class="hidden">Next level →</button></div></section>
+<div id="feedbackModal" class="assessment-modal hidden" role="dialog" aria-modal="true" aria-labelledby="feedbackTitle"><div class="assessment-card"><h2 id="feedbackTitle">Operator Feedback – Level</h2><p class="hint">Please answer these questions about the level you have just attempted. Your responses are saved with your performance report.</p><form id="feedbackForm"><div class="question"><label for="fbEasy">1. Was the assembly task easy to understand?</label><select id="fbEasy" required><option value="">Select a rating</option><option value="1">1 – Very difficult</option><option value="2">2 – Difficult</option><option value="3">3 – Neutral</option><option value="4">4 – Easy</option><option value="5">5 – Very easy</option></select></div><div class="question"><label for="fbIdentify">2. How difficult was component identification?</label><select id="fbIdentify" required><option value="">Select a rating</option><option value="1">1 – Very easy</option><option value="2">2 – Easy</option><option value="3">3 – Moderate</option><option value="4">4 – Difficult</option><option value="5">5 – Very difficult</option></select></div><div class="question"><label for="fbInstructions">3. Were the instructions clear?</label><select id="fbInstructions" required><option value="">Select a rating</option><option value="1">1 – Not clear</option><option value="2">2 – Slightly clear</option><option value="3">3 – Moderately clear</option><option value="4">4 – Clear</option><option value="5">5 – Very clear</option></select></div><div class="question"><label for="fbRushed">4. Did you feel rushed while completing the task?</label><select id="fbRushed" required><option value="">Select a rating</option><option value="1">1 – Not at all</option><option value="2">2 – Slightly</option><option value="3">3 – Moderately</option><option value="4">4 – Very</option><option value="5">5 – Extremely</option></select></div><div class="question"><label for="fbDifficulty">5. Did you experience any difficulty during this level?</label><select id="fbDifficulty" required><option value="">Select an answer</option><option value="No">No</option><option value="Yes">Yes</option></select></div><div class="question"><label for="fbComments">6. Additional comments (optional)</label><textarea id="fbComments" rows="3" maxlength="1000" placeholder="Write any comments here..."></textarea></div><p id="feedbackError" class="assessment-error"></p><div class="toolbar"><button type="submit" class="primary">Save feedback & go to next level</button></div></form></div></div>
+<div id="nasaModal" class="assessment-modal hidden" role="dialog" aria-modal="true" aria-labelledby="nasaTitle"><div class="assessment-card"><h2 id="nasaTitle">NASA-TLX Workload Assessment</h2><p class="hint">Complete this once after attempting all five assembly levels. Rate your overall experience across the simulator. 0 = Very low; 100 = Very high. For Performance, 100 means you felt your performance was poor.</p><form id="nasaForm"><div id="nasaQuestions"></div><p id="nasaError" class="assessment-error"></p><div class="toolbar"><button type="submit" class="primary">Submit NASA-TLX & view final report</button></div></form></div></div>
+</main>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+const $=id=>document.getElementById(id);let operator='',operatorAge=null,level=0,step=0,errors=0,score=100,start=0,timer=null,scene,camera,renderer,root,standGroup,assembled=[];let pendingReport=null,feedbackQueue=[],nasaSubmitted=false;let yaw=.55,pitch=.35,drag=null,selectedName='',timedOut=false;
+const levels=[
+ {name:'Basic Mechanical Assembly',tag:'7 Components • No Extras',mode:'assembly',duration:null,spec:'Assemble the seven required components in the displayed order. There are no extra components and no size differences.',parts:['Base Plate','Shaft','Bearing','Gear','Spacer','Washer','Lock Nut'],items:['Base Plate','Shaft','Bearing','Gear','Spacer','Washer','Lock Nut']},
+ {name:'Mechanical Assembly with Distractors',tag:'7 Required + 3 Extra',mode:'assembly',duration:null,spec:'Assemble the seven required components in the displayed order. The inventory contains three extra components. Identify and avoid the distractors. All components are shown without size differences.',parts:['Base Housing','Input Shaft','Bearing','Drive Gear','Key','Cover Plate','Mounting Bolt'],items:['Base Housing','Input Shaft','Bearing','Drive Gear','Key','Cover Plate','Mounting Bolt','Pulley','Spacer','Retaining Ring']},
+ {name:'Component Size Identification',tag:'7 Components • Size Differences',mode:'sizecheck',duration:null,spec:'Identify and assemble all seven required components by matching both component type and size. There are no extra components.',parts:['Large Gear','Medium Gear','Small Gear','Large Washer','Medium Washer','Small Washer','Medium Lock Nut'],items:['Large Gear','Medium Gear','Small Gear','Large Washer','Medium Washer','Small Washer','Medium Lock Nut']},
+ {name:'Size Identification with Distractors',tag:'7 Required + 3 Extra • Size Differences',mode:'sizecheck',duration:null,spec:'Identify and assemble the seven required components by matching type and size. The inventory also contains three extra components of misleading sizes. Do not select the distractors.',parts:['Large Gear','Medium Gear','Small Gear','Large Washer','Medium Washer','Small Washer','Medium Lock Nut'],items:['Large Gear','Medium Gear','Small Gear','Large Washer','Medium Washer','Small Washer','Medium Lock Nut','Extra-Large Gear','Extra-Small Washer','Large Lock Nut']},
+ {name:'Final Timed Assembly – Shuffled Inventory',tag:'Timed Challenge • Shuffled Components',mode:'sizecheck',duration:90,spec:'FINAL CHALLENGE — 90 seconds. Assemble the same seven required components as Level 4 by matching type and size. Three extra components are included. The ten inventory components are shuffled for this level. Complete all seven correct steps before time expires.',parts:['Large Gear','Medium Gear','Small Gear','Large Washer','Medium Washer','Small Washer','Medium Lock Nut'],items:['Large Gear','Medium Gear','Small Gear','Large Washer','Medium Washer','Small Washer','Medium Lock Nut','Extra-Large Gear','Extra-Small Washer','Large Lock Nut'],shuffleInventory:true}
+];
+const REPORT_KEY='virtualAssemblyReportsV2';
+const REPORT_API_URL='https://script.google.com/macros/s/AKfycbwwxRhNu3NTcUbPn5YW374c2lylY-CgseujvpUjpWHCQ95GOQ6_IUS-m-0oPY9IYaQy/exec';
+const participantReportKey=()=>REPORT_KEY+'_'+encodeURIComponent((operator||'').trim().toLowerCase());
+const getReports=()=>{try{return JSON.parse(localStorage.getItem(participantReportKey())||'[]')}catch(e){return []}};
+const saveReport=r=>{const a=getReports();a.push(r);localStorage.setItem(participantReportKey(),JSON.stringify(a))};
+async function postToGoogleSheet(payload, label){
+ const status=$('sheetSyncStatus');
+ if(status) status.textContent='Sending '+label+' to Google Sheets…';
+ try{
+  await fetch(REPORT_API_URL,{
+   method:'POST',
+   mode:'no-cors',
+   headers:{'Content-Type':'text/plain;charset=utf-8'},
+   body:JSON.stringify(payload)
+  });
+  // With no-cors, the browser cannot read the Apps Script response.
+  if(status) status.textContent=label+' submission request sent. Please verify the new row in Google Sheets.';
+  return true;
+ }catch(error){
+  if(status) status.textContent='Could not send '+label+'. The report remains saved in this browser; check the internet connection.';
+  console.error('Google Sheets submission failed:',error);
+  return false;
+ }
+}
+async function sendReportToSheet(report){
+ const correctSelections=Number(report.completedSteps ?? 0);
+ const totalAttempts=correctSelections+Number(report.errors || 0);
+ const payload={
+  action:'levelReport',
+  participant:report.operator,
+  age:report.age,
+  level:'Level '+(report.levelIndex+1)+' - '+report.level,
+  levelNumber:report.levelIndex+1,
+  status:report.status||'completed',
+  time:report.time,
+  seconds:report.seconds,
+  score:report.score,
+  accuracy:report.accuracy,
+  errors:report.errors,
+  correctSelections,
+  totalAttempts,
+  feedback:report.feedback||{},
+  completedAt:report.completedAt
+ };
+ return postToGoogleSheet(payload,'level report');
+}
+async function sendNasaToSheet(report){
+ const n=report.nasaTLX;
+ if(!n) return false;
+ const payload={
+  action:'nasaTLX',
+  participant:report.operator,
+  age:report.age,
+  nasaTLX:n,
+  completedAt:n.completedAt
+ };
+ return postToGoogleSheet(payload,'NASA-TLX assessment');
+}
+const completedLevels=name=>new Set(getReports().filter(r=>r.operator===name&&r.status!=='timed_out').map(r=>r.levelIndex));
+function show(id){['entry','menu','game','results'].forEach(x=>$(x).classList.toggle('hidden',x!==id))}
+$('enterBtn').onclick=()=>{let n=$('operator').value.trim(),a=Number($('age').value);if(!n){$('operator').focus();$('operator').style.borderColor='#ff6c78';return}if(!Number.isInteger(a)||a<10||a>80){$('age').focus();$('age').style.borderColor='#ff6c78';alert('Please enter a valid age between 10 and 80 years.');return}operator=n;operatorAge=a;$('opName').textContent=n+' (Age '+a+')';$('gameOp').textContent=n+' (Age '+a+')';renderLevels();show('menu');$('leaderboard').classList.remove('hidden');renderLeaderboard()};$('operator').addEventListener('keydown',e=>{if(e.key==='Enter')$('enterBtn').click()});$('changeOp').onclick=()=>{show('entry');$('operator').value=operator;$('age').value=operatorAge??''};$('back').onclick=()=>{clearInterval(timer);show('menu')};$('resultMenu').onclick=()=>{show('menu');renderLevels()};
+$('showLeaderboard').onclick=()=>{$('leaderboard').classList.remove('hidden');renderLeaderboard()};$('refreshLeaderboard').onclick=renderLeaderboard;$('hideLeaderboard').onclick=()=>$('leaderboard').classList.add('hidden');
+function renderLevels(){$('levels').innerHTML='';const done=completedLevels(operator);levels.forEach((l,i)=>{const unlocked=i===0||done.has(i-1);const finished=done.has(i);let d=document.createElement('div');d.className='level'+(!unlocked?' locked':'');d.innerHTML=`<div class="tag">LEVEL ${i+1} • ${l.tag||'ASSEMBLY'} ${finished?'• COMPLETED':unlocked?'• UNLOCKED':'• LOCKED'}</div><h3>${l.name}</h3><p>${l.duration===null?'No time limit':(l.duration>=60?Math.floor(l.duration/60)+' min '+(l.duration%60?l.duration%60+' sec':''):l.duration+' sec')} • ${l.spec}</p><button class="${unlocked?'primary':''}" ${unlocked?'':'disabled'}>${finished?'Replay level':unlocked?'Start level →':'Complete previous level first'}</button>`;if(unlocked)d.querySelector('button').onclick=()=>startLevel(i);$('levels').append(d)})}
+function init3D(){const canvas=$('scene');renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(38,canvas.clientWidth/canvas.clientHeight,.1,100);camera.position.set(7,6,9);camera.lookAt(0,1.7,0);scene.add(new THREE.HemisphereLight(0xbddcff,0x26384b,2));let light=new THREE.DirectionalLight(0xffffff,3);light.position.set(5,9,6);light.castShadow=true;scene.add(light);let fill=new THREE.DirectionalLight(0x5bbde8,1.2);fill.position.set(-6,4,-4);scene.add(fill);let floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x0a1b2b,metalness:.25,roughness:.8}));floor.rotation.x=-Math.PI/2;floor.position.y=-.05;floor.receiveShadow=true;scene.add(floor);root=new THREE.Group();scene.add(root);buildStand();function animate(){requestAnimationFrame(animate);root.rotation.y=yaw;root.rotation.x=pitch*.15;renderer.render(scene,camera)}animate();new ResizeObserver(()=>{renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);camera.aspect=canvas.clientWidth/canvas.clientHeight;camera.updateProjectionMatrix()}).observe(canvas);
+canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag.x)*.009;pitch=Math.max(-.6,Math.min(1.2,pitch+(e.clientY-drag.y)*.006));drag={x:e.clientX,y:e.clientY}});canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('wheel',e=>{camera.position.multiplyScalar(e.deltaY>0?1.08:.92);camera.position.clampLength(5,20);e.preventDefault()},{passive:false})}
+const mat=(color,metal=0.75,rough=.3)=>new THREE.MeshStandardMaterial({color,metalness:metal,roughness:rough});const steel=mat(0x9eabb8,.9,.23),dark=mat(0x35495d,.8,.32),blue=mat(0x087fbd,.7,.28),gold=mat(0xc69a42,.8,.25);
+function mesh(geo,m,x,y,z,par=root){let o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;par.add(o);return o}
+function buildStand(){standGroup=new THREE.Group();root.add(standGroup);mesh(new THREE.BoxGeometry(4.2,.38,3.1),blue,0,.22,0,standGroup);mesh(new THREE.BoxGeometry(3.65,.1,2.55),mat(0x17628d,.7,.3),0,.46,0,standGroup);for(let x of [-1.65,1.65])for(let z of [-1.1,1.1])mesh(new THREE.CylinderGeometry(.12,.12,.08,24),steel,x,.53,z,standGroup);mesh(new THREE.CylinderGeometry(.36,.42,.22,48),dark,0,.63,0,standGroup);if(level===0)mesh(new THREE.CylinderGeometry(.22,.22,2.7,48),steel,0,2.08,0,standGroup);}
+function addPart(name,index){
+ const lower=name.toLowerCase(),g=new THREE.Group();root.add(g);
+ const gear=(r,y,material=gold)=>{mesh(new THREE.CylinderGeometry(r,r,.22,48),material,0,y,0,g);for(let i=0;i<20;i++){let a=i*Math.PI/10;let t=mesh(new THREE.BoxGeometry(.16,.22,.15),material,Math.cos(a)*(r+.045),y,Math.sin(a)*(r+.045),g);t.rotation.y=-a}mesh(new THREE.CylinderGeometry(.13,.13,.26,24),dark,0,y,0,g)};
+ const washer=(r,y)=>{mesh(new THREE.CylinderGeometry(r,r,.12,48),steel,0,y,0,g);mesh(new THREE.CylinderGeometry(r*.42,r*.42,.15,32),dark,0,y,0,g)};
+ const nut=(r,y)=>{mesh(new THREE.CylinderGeometry(r,r,.25,6),gold,0,y,0,g);mesh(new THREE.CylinderGeometry(r*.48,r*.48,.28,24),dark,0,y,0,g)};
+ if(levels[level].mode==='gearbox'){
+   if(lower==='gearbox housing'){
+     mesh(new THREE.BoxGeometry(2.55,1.18,1.65),mat(0x71879a,.8,.28),0,1.18,0,g);
+     mesh(new THREE.BoxGeometry(2.15,.16,1.34),mat(0x9eabb8,.85,.25),0,1.83,0,g);
+     mesh(new THREE.BoxGeometry(2.72,.16,1.82),dark,0,.56,0,g);
+     // front inspection opening and raised bearing seat
+     mesh(new THREE.CylinderGeometry(.48,.48,.12,48),dark,0,1.2,.86,g).rotation.x=Math.PI/2;
+     for(let x of [-1,1])for(let z of [-.58,.58])mesh(new THREE.CylinderGeometry(.07,.07,.08,16),gold,x,1.83,z,g);
+   } else if(lower==='bearing'){
+     let b=new THREE.Group();g.add(b);let outer=mesh(new THREE.TorusGeometry(.43,.13,20,48),steel,0,1.2,.98,b);outer.rotation.x=Math.PI/2;let inner=mesh(new THREE.TorusGeometry(.25,.075,16,40),gold,0,1.2,1.0,b);inner.rotation.x=Math.PI/2;
+     for(let i=0;i<8;i++){let a=i*Math.PI/4;let ball=mesh(new THREE.SphereGeometry(.07,16,12),gold,Math.cos(a)*.33,1.2+Math.sin(a)*.33,.99,b)}
+   } else if(lower==='input shaft'){
+     let shaft=mesh(new THREE.CylinderGeometry(.13,.13,1.65,32),steel,-.15,1.2,1.0,g);shaft.rotation.x=Math.PI/2;
+     let end=mesh(new THREE.CylinderGeometry(.22,.22,.16,32),dark,-.15,1.2,1.82,g);end.rotation.x=Math.PI/2;
+   } else if(lower==='gear'){
+     let disc=mesh(new THREE.CylinderGeometry(.58,.58,.22,48),gold,-.15,1.2,.45,g);disc.rotation.x=Math.PI/2;
+     for(let i=0;i<18;i++){let a=i*Math.PI/9;let t=mesh(new THREE.BoxGeometry(.16,.22,.16),gold,-.15+Math.cos(a)*.62,1.2+Math.sin(a)*.62,.45,g);t.rotation.z=a}
+     let bore=mesh(new THREE.CylinderGeometry(.15,.15,.3,24),dark,-.15,1.2,.45,g);bore.rotation.x=Math.PI/2;
+   } else if(lower==='cover bolts'){
+     for(let x of [-.95,.95])for(let y of [.82,1.55]){mesh(new THREE.CylinderGeometry(.09,.09,.22,6),steel,x,y,1.0,g);mesh(new THREE.CylinderGeometry(.15,.15,.08,6),gold,x,y,1.0,g)}
+   } else {washer(.3,1.2)}
+   return g;
+ }
+ if(levels[level].mode==='motor'){
+   if(lower==='motor base'){mesh(new THREE.BoxGeometry(2.9,.25,1.55),blue,0,.72,0,g);for(let x of [-1.12,1.12]){mesh(new THREE.BoxGeometry(.28,.62,.32),steel,x,1.12,0,g);mesh(new THREE.BoxGeometry(.48,.12,.48),dark,x,.84,0,g)}}
+   else if(lower==='stator'){mesh(new THREE.CylinderGeometry(.68,.68,1.25,48),blue,0,1.35,0,g);mesh(new THREE.TorusGeometry(.68,.08,16,48),steel,0,1.35,.64,g).rotation.x=Math.PI/2;mesh(new THREE.CylinderGeometry(.4,.4,1.3,40),dark,0,1.35,0,g)}
+   else if(lower==='rotor'){let shaft=mesh(new THREE.CylinderGeometry(.12,.12,1.65,24),steel,0,1.35,0,g);mesh(new THREE.CylinderGeometry(.38,.38,.82,40),gold,0,1.35,0,g);}
+   else if(lower==='cooling fan'){mesh(new THREE.CylinderGeometry(.22,.22,.18,32),dark,0,1.35,.75,g);for(let i=0;i<8;i++){let a=i*Math.PI/4;let b=mesh(new THREE.BoxGeometry(.15,.08,.52),steel,Math.cos(a)*.28,1.35+Math.sin(a)*.28,.75,g);b.rotation.z=a}}
+   else if(lower==='end-cover bolts'){for(let x of [-.48,.48])for(let y of [1.02,1.68]){mesh(new THREE.CylinderGeometry(.07,.07,.25,6),steel,x,y,.78,g);mesh(new THREE.CylinderGeometry(.13,.13,.08,6),gold,x,y,.78,g)}}
+   else {washer(.25,1.2)}
+   return g;
+ }
+ if(levels[level].mode==='sizecheck'){
+   const size=lower.includes('large')?1.35:lower.includes('small')?.62:1;
+   if(lower.includes('gear'))gear(.48*size,1.0,steel);
+   else if(lower.includes('washer'))washer(.52*size,1.0);
+   else if(lower.includes('nut'))nut(.38*size,1.0);
+   // place each chosen part in a neat 3x3 display grid, not stacked on the shaft
+   const col=index%3,row=Math.floor(index/3);g.position.set((col-1)*1.25,0,(row-1)*.72);
+   return g;
+ }
+ if(levels[level].mode==='colour'){
+   const palette={red:0xe53935,blue:0x1976d2,green:0x20a45a,yellow:0xf4c430,others:0x8b929a},col=palette[lower]||palette.others;
+   const x=(index-2)*1.0;
+   // conveyor tray and a matching sorting bin
+   mesh(new THREE.BoxGeometry(.92,.12,.82),dark,x,.78,0,g);mesh(new THREE.BoxGeometry(.78,.14,.68),mat(col,.45,.3),x,.91,0,g);
+   let wheel=mesh(new THREE.CylinderGeometry(.3,.3,.16,32),mat(col,.7,.25),x,1.08,0,g);wheel.rotation.x=Math.PI/2;
+   for(let i=0;i<12;i++){let a=i*Math.PI/6;let t=mesh(new THREE.BoxGeometry(.11,.14,.13),mat(col,.7,.25),x+Math.cos(a)*.31,1.08+Math.sin(a)*.31,0,g);t.rotation.z=a}
+   mesh(new THREE.BoxGeometry(.82,.42,.62),mat(col,.35,.45),x,.36,.95,g);mesh(new THREE.BoxGeometry(.9,.08,.68),dark,x,.58,.95,g);
+   return g;
+ }
+ if(levels[level].mode==='final'){
+   if(lower.includes('gear')){gear(.58,1.05,gold);}
+   else if(lower.includes('washer'))washer(.48,1.38);
+   else if(lower.includes('nut'))nut(.27,1.62);
+   else if(lower.includes('bolt')){mesh(new THREE.CylinderGeometry(.09,.09,.62,24),steel,0,1.95,0,g);mesh(new THREE.CylinderGeometry(.18,.18,.14,6),gold,0,2.3,0,g)}
+   // base and blue motor body are revealed as parts are fitted
+   if(index===0){mesh(new THREE.BoxGeometry(2.7,.22,1.55),blue,0,.62,0,g);mesh(new THREE.BoxGeometry(1.25,.82,1.1),mat(0x126ca8,.7,.28),-.35,1.1,0,g);mesh(new THREE.CylinderGeometry(.34,.34,.72,40),steel,.72,1.1,0,g).rotation.z=Math.PI/2;}
+   return g;
+ }
+ // Level 1: parts fit vertically on the fixed shaft
+ const y=1.0+index*.34;
+ if(lower.includes('gear')){gear(.72,y,gold);}
+ else if(lower.includes('washer'))washer(.5,y);
+ else if(lower.includes('nut'))nut(.38,y);
+ else if(lower.includes('bolt')){mesh(new THREE.CylinderGeometry(.11,.11,.75,24),steel,0,y,0,g);mesh(new THREE.CylinderGeometry(.25,.25,.15,6),gold,0,y+.43,0,g)}
+ else {mesh(new THREE.CylinderGeometry(.14,.14,.9,24),steel,0,y,0,g)}
+ return g;
+}
+
+function clearAssembly(){assembled.forEach(o=>root.remove(o));assembled=[];selectedName='';if($('selectedPreview'))$('selectedPreview').textContent='Choose any component to preview its name.';yaw=.55;pitch=.35}
+function startLevel(i){if(i===0){localStorage.removeItem('virtualAssemblyNASA_v2_'+operator);nasaSubmitted=false;}level=i;step=0;errors=0;score=100;timedOut=false;start=Date.now();inventory=shuffledParts();clearAssembly();$('levelTitle').textContent='LEVEL '+(i+1)+' – '+levels[i].name;$('instructionText').textContent=levels[i].spec;$('instructionPanel').classList.add('hidden');$('viewLabel').textContent=levels[i].mode==='sizecheck'?'GEAR / WASHER / NUT SIZE IDENTIFICATION':(i===4?'FINAL TIMED CHALLENGE • SHUFFLED INVENTORY':'3D ASSEMBLY VIEW • Drag to rotate • Scroll to zoom');$('feedback').textContent=levels[i].mode==='sizecheck'?'Identify each required component by its labelled type and size. Avoid the three distractors where present.':(i===4?'You have 90 seconds. Inventory components are shuffled; assemble the seven required parts.':'Select the required component shown in the assembly sequence.');$('finish').disabled=true;$('finish').classList.remove('hidden');$('next').classList.add('hidden');$('resultDetails').innerHTML='';renderParts();renderSequence();updateStats();clearInterval(timer);timer=setInterval(updateStats,1000);show('game');if(!renderer)init3D();}
+function partIcon(name){const n=name.toLowerCase();const colourMap={red:'#e53935',blue:'#1976d2',green:'#20a45a',yellow:'#f4c430',others:'#8b929a'};const colourKey=n.split(' ')[0];if(colourMap[colourKey])return `<svg viewBox="0 0 48 40"><circle cx="24" cy="20" r="14" fill="${colourMap[colourKey]}" stroke="#eaf4ff" stroke-width="2"/><path d="M14 20h20" stroke="#ffffff" stroke-opacity=".5" stroke-width="2"/></svg>`;
+if(n.includes('gear')){let r=n.includes('small')?8:n.includes('large')?17:12;let teeth='';for(let i=0;i<12;i++){let a=i*Math.PI/6;let x=24+Math.cos(a)*(r+2),y=20+Math.sin(a)*(r+2);teeth+=`<rect x="${x-2}" y="${y-2}" width="4" height="4" rx=".6" fill="#b9c7d5" transform="rotate(${i*30} ${x} ${y})"/>`}return `<svg viewBox="0 0 48 40">${teeth}<circle cx="24" cy="20" r="${r}" fill="#8e9eae" stroke="#f0f6fc" stroke-width="1.5"/><circle cx="24" cy="20" r="${Math.max(3,r*.32)}" fill="#142d47" stroke="#dce8f3" stroke-width="1.5"/></svg>`}
+let shape=n.includes('nut')||n.includes('bolt')||n.includes('key')?'hex':n.includes('washer')||n.includes('spacer')||n.includes('ring')||n.includes('bearing')?'washer':'block';let sizeScale=n.includes('large')?1.22:n.includes('small')?.68:1;if(shape==='hex')return `<svg viewBox="0 0 48 40"><path d="M${24-8*sizeScale} ${20-14*sizeScale}h${16*sizeScale}l${9*sizeScale} ${15*sizeScale}-${9*sizeScale} ${15*sizeScale}h-${16*sizeScale}l-${9*sizeScale} ${-15*sizeScale}z" fill="#c69a42" stroke="#f2d28a" stroke-width="2"/><circle cx="24" cy="20" r="${6*sizeScale}" fill="#142d47"/></svg>`;if(shape==='washer')return `<svg viewBox="0 0 48 40"><ellipse cx="24" cy="20" rx="${18*sizeScale}" ry="${12*sizeScale}" fill="#aebbc7" stroke="#eef6ff" stroke-width="2"/><ellipse cx="24" cy="20" rx="${7*sizeScale}" ry="${5*sizeScale}" fill="#142d47" stroke="#dbe8f4" stroke-width="2"/></svg>`;return '<svg viewBox="0 0 48 40"><path d="M8 11h32v19H8z" fill="#1688bd" stroke="#a8e4fa" stroke-width="2"/><circle cx="14" cy="16" r="2" fill="#d9eaf4"/><circle cx="34" cy="25" r="2" fill="#d9eaf4"/></svg>'}
+function shuffledParts(){let names=(levels[level].items||levels[level].parts).slice();let a=names.map(name=>({name,index:levels[level].parts.indexOf(name)}));for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+let inventory=[];
+function renderParts(){let box=$('parts');box.innerHTML='';if(!inventory.length)inventory=shuffledParts();inventory.forEach(item=>{let p=item.name;let b=document.createElement('button');b.className='part'+(selectedName===p?' selected':'');let fitted=assembled.some(x=>x.userData.partName===p);b.innerHTML=`<span class="thumb">${partIcon(p)}</span><span class="part-meta"><b>${p}</b><small>${levels[level].mode==='colour'?'Colour category':(levels[level].mode==='size'||levels[level].mode==='sizecheck')?'Size identification':'Mechanical component'}</small></span><span class="part-status">${fitted?'✓ DONE':'SELECT'}</span>`;b.disabled=fitted;b.onclick=()=>placePart(item);box.append(b)})}
+function renderSequence(){ $('sequence').innerHTML='';let mode=levels[level].mode;let current=levels[level].parts[step];$('commandText').textContent=step<levels[level].parts.length?(mode==='colour'?'SORT COLOUR: '+current:(mode==='size'||mode==='sizecheck')?'SELECT: '+current:'SELECT: '+current):'CHALLENGE COMPLETE';$('commandNote').textContent=mode==='colour'?'Rule: sort by COLOUR, not shape.':(mode==='size'||mode==='sizecheck'||mode==='final')?'Rule: match the required component type and size.':mode==='distractor'?'Choose the exact target; similar parts are distractors.':'Follow the assembly sequence shown.';levels[level].parts.forEach((p,i)=>{let d=document.createElement('div');d.className='step '+(i<step?'done':i===step?'active':'');d.textContent=i<step?'✓  '+(i+1)+'. '+p:i===step?'➜  '+(i+1)+'. '+p:'○  '+(i+1)+'. '+p;$('sequence').append(d)})}
+function showSelected(p){selectedName=p;$('selectedPreview').innerHTML=`<div class="selected-card"><span class="thumb">${partIcon(p)}</span><span><strong>${p}</strong><small>Selected component</small></span></div>`;renderParts()}
+function placePart(item){if(timedOut)return;if(step<levels[level].parts.length&&levels[level].duration!==null&&Date.now()-start>=levels[level].duration*1000){updateStats();return}let p=item.name;showSelected(p);let required=levels[level].parts[step];if(p!==required){errors++;score=Math.max(0,score-5);$('feedback').textContent=levels[level].mode==='distractor'?'Incorrect gear. Choose the exact target gear, not a similar-looking distractor.':'Incorrect selection. Required now: '+required+'. Try again.';$('feedback').className='message error';updateStats();return}
+let obj=addPart(p,step);obj.userData.partName=p;assembled.push(obj);step++;
+if(step>=levels[level].parts.length){clearInterval(timer);$('feedback').textContent=levels[level].mode==='colour'?'Great sorting! All colour categories are in the correct order.':'Challenge complete! All required steps are correct.';$('feedback').className='message ok';$('finish').disabled=false}
+else{$('feedback').textContent=levels[level].mode==='colour'?'Correct colour. Now sort '+levels[level].parts[step]+'.':p+' completed. Next: '+levels[level].parts[step]+'.';$('feedback').className='message ok'}
+renderParts();renderSequence();updateStats()}
+function updateStats(){let elapsed=Math.floor((Date.now()-start)/1000),timed=levels[level].duration!==null,remaining=timed?Math.max(0,levels[level].duration-elapsed):elapsed; $('time').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');let pct=Math.round(step/levels[level].parts.length*100);$('progressText').textContent=pct+'%';$('bar').style.width=pct+'%';$('errors').textContent=errors;$('score').textContent=score;if(timed&&remaining===0&&step<levels[level].parts.length&&!timedOut){timedOut=true;clearInterval(timer);$('finish').disabled=true;document.querySelectorAll('#parts button').forEach(b=>b.disabled=true);const report={operator,age:operatorAge,levelIndex:level,level:levels[level].name,status:'timed_out',completedAt:new Date().toISOString(),time:String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(elapsed%60).padStart(2,'0'),seconds:elapsed,score,errors,accuracy:Math.round((step+errors)>0?(step/(step+errors))*100:0),components:levels[level].parts.slice(),completedSteps:step,specification:levels[level].spec};document.querySelector('#results h2').textContent="Time's Up";openFeedback(report);}}
+const feedbackFields=['fbEasy','fbIdentify','fbInstructions','fbRushed','fbDifficulty'];
+function openFeedback(report){pendingReport=report;$('feedbackTitle').textContent='Operator Feedback – Level '+(report.levelIndex+1);$('feedbackForm').reset();$('feedbackError').textContent='';$('feedbackModal').classList.remove('hidden')}
+function openNASA(){const dims=[['mentalDemand','Mental Demand','How mentally demanding was the task?'],['physicalDemand','Physical Demand','How physically demanding was the task?'],['temporalDemand','Temporal Demand','How hurried or rushed was the pace of the task?'],['performance','Performance','How dissatisfied were you with your performance?'],['effort','Effort','How hard did you have to work to accomplish your level of performance?'],['frustration','Frustration','How insecure, discouraged, irritated, stressed, or annoyed were you?']];$('nasaQuestions').innerHTML=dims.map(([id,label,q])=>`<div class="question"><label for="${id}"><b>${label}</b> – ${q}</label><input id="${id}" type="range" min="0" max="100" step="5" value="50"><div class="scale"><span>0 – Very low</span><b id="${id}Value">50</b><span>100 – Very high</span></div></div>`).join('');dims.forEach(([id])=>$(id).addEventListener('input',()=>$(id+'Value').textContent=$(id).value));$('nasaError').textContent='';$('nasaModal').classList.remove('hidden')}
+function showLevelResult(report){$('resultDetails').innerHTML=`<div class="resultrow"><span>Operator</span><b>${escapeHtml(report.operator)}</b></div><div class="resultrow"><span>Age</span><b>${report.age} years</b></div><div class="resultrow"><span>Level</span><b>${report.levelIndex+1} – ${escapeHtml(report.level)}</b></div><div class="resultrow"><span>Status</span><b>${report.status==='timed_out'?'Time expired':'Completed'}</b></div><div class="resultrow"><span>Completion time</span><b>${escapeHtml(report.time)}</b></div><div class="resultrow"><span>Score</span><b>${report.score}/100</b></div><div class="resultrow"><span>Errors</span><b>${report.errors}</b></div><div class="resultrow"><span>Accuracy</span><b>${report.accuracy}%</b></div><div class="resultrow"><span>Specification</span><b>${escapeHtml(report.specification||'')}</b></div>`;$('resultNext').classList.toggle('hidden',report.levelIndex>=levels.length-1||report.status==='timed_out');$('sheetSyncStatus').textContent='Your report and feedback have been saved in this browser. A submission request is also sent to Google Sheets.';show('results')}
+function storeLevelReport(report){saveReport(report);sendReportToSheet(report);showLevelResult(report)}
+$('feedbackForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const values={};
+ for(const id of feedbackFields){const v=$(id).value;if(!v){$('feedbackError').textContent='Please answer all required feedback questions.';return}values[id]=v}
+ pendingReport.feedback={taskUnderstanding:Number(values.fbEasy),componentIdentificationDifficulty:Number(values.fbIdentify),instructionClarity:Number(values.fbInstructions),feltRushed:Number(values.fbRushed),experiencedDifficulty:values.fbDifficulty,comments:$('fbComments').value.trim()};
+ const report=pendingReport;pendingReport=null;
+ $('feedbackModal').classList.add('hidden');
+ storeLevelReport(report);
+ if(report.levelIndex < levels.length-1){
+   // Continue directly to the next level after the participant saves the survey.
+   startLevel(report.levelIndex+1);
+ } else {
+   // The final feedback form is followed by the single NASA-TLX assessment.
+   openNASA();
+ }
+});
+$('nasaForm').addEventListener('submit',e=>{e.preventDefault();const ids=['mentalDemand','physicalDemand','temporalDemand','performance','effort','frustration'];const ratings={};ids.forEach(id=>ratings[id]=Number($(id).value));const rawScore=Math.round(ids.reduce((sum,id)=>sum+ratings[id],0)/ids.length);const all=getReports();const latest=all.filter(r=>r.operator===operator).sort((a,b)=>new Date(b.completedAt)-new Date(a.completedAt))[0];if(latest){latest.nasaTLX={method:'Raw NASA-TLX (unweighted mean)',ratings,rawScore,completedAt:new Date().toISOString()};localStorage.setItem(participantReportKey(),JSON.stringify(all));sendNasaToSheet(latest)}$('nasaModal').classList.add('hidden');nasaSubmitted=true;localStorage.setItem('virtualAssemblyNASA_v2_'+operator,'true');
+ const participantRows=getReports().filter(r=>r.operator===operator).sort((a,b)=>a.levelIndex-b.levelIndex);
+ $('resultDetails').innerHTML='<h3>Five-Level Performance Summary</h3>'+participantRows.map(r=>`<div class="resultrow"><span>Level ${r.levelIndex+1}: ${escapeHtml(r.level)}</span><b>${r.status==='timed_out'?'Timed out':r.score+'/100'} • ${r.accuracy}% accuracy • ${r.errors} errors</b></div>`).join('')+`<h3 style="margin-top:18px">Final NASA-TLX Assessment</h3><div class="resultrow"><span>Raw NASA-TLX score (mean of six dimensions)</span><b>${rawScore}/100</b></div>`+ids.map(id=>`<div class="resultrow"><span>${id.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase())}</span><b>${ratings[id]}/100</b></div>`).join('');
+ $('resultNext').classList.add('hidden');$('sheetSyncStatus').textContent='All five level feedback forms and the final NASA-TLX assessment have been saved in this browser. Google Sheets submission request sent.';show('results')});
+$('reset').onclick=()=>{timedOut=false;document.querySelector('#results h2').textContent='Level completed!';clearAssembly();step=0;errors=0;score=100;start=Date.now();inventory=shuffledParts();clearInterval(timer);timer=setInterval(updateStats,1000);renderParts();renderSequence();$('feedback').textContent='Level reset. Follow the assembly command shown above.';$('feedback').className='message';$('finish').disabled=true;updateStats()};$('finish').onclick=()=>{if(timedOut||step!==levels[level].parts.length)return;clearInterval(timer);let seconds=Math.floor((Date.now()-start)/1000);const report={operator,age:operatorAge,levelIndex:level,level:levels[level].name,status:'completed',completedAt:new Date().toISOString(),time:String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'),seconds,score,errors,accuracy:Math.round((step+errors)>0?(step/(step+errors))*100:0),completedSteps:step,components:levels[level].parts.slice(),specification:levels[level].spec};openFeedback(report)};
+$('readInstructions').onclick=()=>{$('instructionText').textContent=levels[level].spec;$('instructionPanel').classList.remove('hidden')};$('closeInstructions').onclick=()=>$('instructionPanel').classList.add('hidden');$('replayLevel').onclick=()=>startLevel(level);$('resultNext').onclick=()=>{if(level<levels.length-1)startLevel(level+1)};
+$('rotateReset').onclick=()=>{yaw=.55;pitch=.35;camera.position.set(7,6,9);camera.lookAt(0,1.7,0)};$('zoomIn').onclick=()=>camera.position.multiplyScalar(.88);$('zoomOut').onclick=()=>camera.position.multiplyScalar(1.12);
+
+
+let leaderboardRequestId=0;
+function renderLeaderboard(){
+ const box=$('leaderboardContent');
+ box.innerHTML='<p class="hint">Loading the shared leaderboard…</p>';
+ const requestId=++leaderboardRequestId;
+ const callbackName='__vaLeaderboardCallback'+requestId;
+ window[callbackName]=data=>{
+  delete window[callbackName];
+  const old=document.getElementById('leaderboardScript'+requestId);if(old)old.remove();
+  if(requestId!==leaderboardRequestId)return;
+  if(!data||data.success===false){box.innerHTML='<p class="hint">Could not load shared rankings. Please refresh.</p>';return;}
+  renderSharedLeaderboard(data.ranking||[]);
+ };
+ const script=document.createElement('script');script.id='leaderboardScript'+requestId;
+ script.onerror=()=>{delete window[callbackName];script.remove();if(requestId===leaderboardRequestId)box.innerHTML='<p class="hint">Could not connect to the shared leaderboard. Check that the Apps Script deployment has been updated.</p>';};
+ script.src=REPORT_API_URL+'?action=leaderboard&callback='+callbackName+'&_='+Date.now();
+ document.head.appendChild(script);
+}
+function renderSharedLeaderboard(ranking){
+ const box=$('leaderboardContent');
+ if(!ranking.length){box.innerHTML='<p class="hint">No participants have submitted a level report yet. Complete a level to appear here.</p>';return;}
+ let html='<div class="hint" style="margin-bottom:10px">Live shared ranking • Everyone using this game sees the same results. Highest rank is first; lowest rank is last.</div>';
+ html+='<div class="report-wrap"><table class="report-table"><thead><tr><th>Rank</th><th>Participant</th><th>Age</th><th>Levels completed</th><th>Levels attempted</th><th>Total score / 500</th><th>Average accuracy</th><th>Total time</th><th>Position</th></tr></thead><tbody>';
+ ranking=ranking.slice().sort((a,b)=>
+   Number(b.completedLevels||0)-Number(a.completedLevels||0) ||
+   Number(b.totalScore||0)-Number(a.totalScore||0) ||
+   Number(b.avgAccuracy||0)-Number(a.avgAccuracy||0) ||
+   Number(a.age||999)-Number(b.age||999) ||
+   Number(a.totalSeconds||0)-Number(b.totalSeconds||0)
+  );
+  ranking.forEach((r,i)=>{
+  const mins=Math.floor(Number(r.totalSeconds||0)/60),secs=Number(r.totalSeconds||0)%60;
+  const position=i===0?'🥇 LEADER':i===ranking.length-1?'LAST':'—';
+  const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':String(i+1);
+  html+=`<tr><td><b>${medal}</b></td><td>${escapeHtml(r.name)}</td><td>${r.age==null?'—':Number(r.age)+' years'}</td><td>${Number(r.completedLevels||0)} / 5</td><td>${Number(r.attemptedLevels||0)} / 5</td><td><b>${Number(r.totalScore||0)}</b></td><td>${Number(r.avgAccuracy||0).toFixed(1)}%</td><td>${mins}m ${secs}s</td><td><b>${position}</b></td></tr>`;
+ });
+ html+='</tbody></table></div><p class="hint">Ranking order: most completed levels, highest total score, highest average accuracy, younger age as the next tie-breaker, then shortest total time. Age is displayed for every participant. The bottom row is the current last position.</p>';
+ box.innerHTML=html;
+}
+function download(name,data,type){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function downloadMyReport(){
+ const mine=getReports();
+ if(!mine.length){alert('No report is available yet. Complete a level first.');return;}
+ const payload={participant:operator,age:operatorAge,levels:mine,nasaTLX:mine.find(r=>r.nasaTLX)?.nasaTLX||null,downloadedAt:new Date().toISOString()};
+ const safeName=String(operator||'participant').replace(/[^a-z0-9_-]+/gi,'_');
+ download('my-virtual-assembly-report-'+safeName+'.json',JSON.stringify(payload,null,2),'application/json');
+}
+$('downloadMyReport').onclick=downloadMyReport;
+
+function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderLevels();
+</script></body></html>
+
